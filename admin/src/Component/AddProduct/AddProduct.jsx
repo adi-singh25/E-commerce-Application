@@ -127,7 +127,164 @@
 
 
 
-import  { useState } from "react";
+// import  { useState } from "react";
+// import "./AddProduct.css";
+// import upload_area from "../../assets/upload_area.svg";
+
+// const AddProduct = () => {
+//   const [image, setImage] = useState(null);
+
+//   const [productDetails, setProductDetails] = useState({
+//     name: "",
+//     image: "",
+//     category: "women",
+//     new_price: "",
+//     old_price: "",
+//   });
+
+//   // Handle image input
+//   const imageHandler = (e) => {
+//     setImage(e.target.files[0]);
+//   };
+
+//   // Handle text/select inputs
+//   const changeHandler = (e) => {
+//     setProductDetails({
+//       ...productDetails,
+//       [e.target.name]: e.target.value,
+//     });
+//   };
+
+//   // Upload product
+//   const Add_Product = async () => {
+//     try {
+//       let formData = new FormData();
+//       formData.append("product", image);
+
+//       // Upload image
+//       const uploadResp = await fetch("http://localhost:4000/upload", {
+//         method: "POST",
+//         body: formData,
+//       });
+
+//       const uploadData = await uploadResp.json();
+
+//       if (!uploadData.success) {
+//         alert("Image upload failed");
+//         return;
+//       }
+
+//       // Add image URL to product object
+//       const product = {
+//         ...productDetails,
+//         image: uploadData.image_url,
+//       };
+
+//       // Add product to database
+//       const addResp = await fetch("http://localhost:4000/addproduct", {
+//         method: "POST",
+//         headers: {
+//           Accept: "application/json",
+//           "Content-Type": "application/json",
+//         },
+//         body: JSON.stringify(product),
+//       });
+
+//       const addData = await addResp.json();
+
+//       alert(addData.success ? "Product Added" : "Failed to Add Product");
+
+//     } catch (error) {
+//       console.error("Error adding product:", error);
+//       alert("Something went wrong");
+//     }
+//   };
+
+//   return (
+//     <div className="add-product">
+
+//       {/* Product Title */}
+//       <div className="addproduct-itemfield">
+//         <p>Product Title</p>
+//         <input
+//           type="text"
+//           name="name"
+//           placeholder="Type here"
+//           value={productDetails.name}
+//           onChange={changeHandler}
+//         />
+//       </div>
+
+//       {/* Price Fields */}
+//       <div className="addproduct-price">
+//         <div className="addproduct-itemfield">
+//           <p>Price</p>
+//           <input
+//             type="text"
+//             name="old_price"
+//             placeholder="Type here"
+//             value={productDetails.old_price}
+//             onChange={changeHandler}
+//           />
+//         </div>
+
+//         <div className="addproduct-itemfield">
+//           <p>Offer Price</p>
+//           <input
+//             type="text"
+//             name="new_price"
+//             placeholder="Type here"
+//             value={productDetails.new_price}
+//             onChange={changeHandler}
+//           />
+//         </div>
+//       </div>
+
+//       {/* Category */}
+//       <div className="addproduct-itemfield">
+//         <p>Product Category</p>
+//         <select
+//           name="category"
+//           value={productDetails.category}
+//           className="add-product-selector"
+//           onChange={changeHandler}
+//         >
+//           <option value="women">Women</option>
+//           <option value="men">Men</option>
+//           <option value="kid">Kid</option>
+//         </select>
+//       </div>
+
+//       {/* Image Upload */}
+//       <div className="addproduct-itemfield">
+//         <label htmlFor="file-input">
+//           <img
+//             src={image ? URL.createObjectURL(image) : upload_area}
+//             className="addproduct-thumnail-img"
+//             alt="Product Preview"
+//           />
+//         </label>
+//         <input
+//           id="file-input"
+//           type="file"
+//           name="image"
+//           hidden
+//           onChange={imageHandler}
+//         />
+//       </div>
+
+//       {/* Add Button */}
+//       <button className="addproduct-btn" onClick={Add_Product}>
+//         ADD
+//       </button>
+//     </div>
+//   );
+// };
+
+// export default AddProduct;
+
+
+import { useState } from "react";
 import "./AddProduct.css";
 import upload_area from "../../assets/upload_area.svg";
 
@@ -141,6 +298,8 @@ const AddProduct = () => {
     new_price: "",
     old_price: "",
   });
+
+  const backendUrl = "https://e-commerce-mernappbackend-3.onrender.com";
 
   // Handle image input
   const imageHandler = (e) => {
@@ -162,7 +321,7 @@ const AddProduct = () => {
       formData.append("product", image);
 
       // Upload image
-      const uploadResp = await fetch("http://localhost:4000/upload", {
+      const uploadResp = await fetch(`${backendUrl}/upload`, {
         method: "POST",
         body: formData,
       });
@@ -181,7 +340,7 @@ const AddProduct = () => {
       };
 
       // Add product to database
-      const addResp = await fetch("http://localhost:4000/addproduct", {
+      const addResp = await fetch(`${backendUrl}/addproduct`, {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -193,7 +352,6 @@ const AddProduct = () => {
       const addData = await addResp.json();
 
       alert(addData.success ? "Product Added" : "Failed to Add Product");
-
     } catch (error) {
       console.error("Error adding product:", error);
       alert("Something went wrong");
