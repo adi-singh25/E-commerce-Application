@@ -1,3 +1,5 @@
+/*
+
 .add-product{
     box-sizing:border-box;
     width:100%;
@@ -69,5 +71,130 @@
         padding:30px;
         margin:20px;
         
+    }
+}
+
+*/
+
+/* ---------- ADD PRODUCT CONTAINER ---------- */
+.add-product {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 800px;
+    padding: 30px 50px;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+
+/* ---------- FORM FIELD LABEL + INPUT WRAPPER ---------- */
+.addproduct-itemfield {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.addproduct-itemfield p {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #555;
+}
+
+/* ---------- FORM INPUT ---------- */
+.addproduct-itemfield input {
+    width: 100%;
+    height: 50px;
+    padding-left: 15px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    outline: none;
+    font-family: 'Poppins';
+    font-size: 14px;
+    color: #555;
+    transition: all 0.2s ease;
+}
+
+.addproduct-itemfield input:focus {
+    border-color: #6079ff;
+    box-shadow: 0 0 3px rgba(96, 121, 255, 0.4);
+}
+
+/* ---------- PRICE FIELDS ---------- */
+.addproduct-price {
+    display: flex;
+    gap: 40px;
+}
+
+/* ---------- SELECT CATEGORY ---------- */
+.add-product-selector {
+    width: 140px;
+    height: 50px;
+    padding: 10px;
+    font-size: 14px;
+    color: #555;
+    border: 1px solid #c3c3c3;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.add-product-selector:focus {
+    border-color: #6079ff;
+}
+
+/* ---------- THUMBNAIL IMAGE ---------- */
+.addproduct-thumnail-img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px dashed #ccc;
+    padding: 10px;
+    background: #fafafa;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.addproduct-thumnail-img:hover {
+    background: #f0f3ff;
+}
+
+/* ---------- ADD BUTTON ---------- */
+.addproduct-btn {
+    width: 180px;
+    height: 50px;
+    border-radius: 6px;
+    border: none;
+    background: #6079ff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.addproduct-btn:hover {
+    background: #4b63e5;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 800px) {
+    .add-product {
+        padding: 20px;
+        margin: 15px;
+    }
+
+    .addproduct-price {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .add-product-selector {
+        width: 100%;
+    }
+
+    .addproduct-thumnail-img {
+        width: 100px;
+        height: 100px;
     }
 }

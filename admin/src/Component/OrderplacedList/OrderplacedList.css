@@ -69,6 +69,11 @@
 
 /* Admin Orders Dashboard Styling */
 
+
+
+
+
+
 .admin-orders-container {
     padding: 40px 5%;
     background: linear-gradient(to right, #f3f4f6, #e5e7eb);
@@ -161,3 +166,4 @@
     font-weight: bold;
     text-align: right;
 }
+
